@@ -91,6 +91,7 @@ resource "azurerm_storage_account" "adls" {
 
   network_rules {
     default_action = "Deny"
+    bypass         = ["AzureServices"]
   }
 }
 
