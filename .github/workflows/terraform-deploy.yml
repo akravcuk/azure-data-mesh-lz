@@ -43,19 +43,20 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.9.8"
+          terraform_version: "1.16.1"
+          terraform_wrapper: false
 
       - name: Terraform Init
-        run: terraform init
+        run: terraform init -input=false -no-color
 
       - name: Terraform Plan
         if: inputs.action == 'plan'
-        run: terraform plan -no-color
+        run: terraform plan -input=false -no-color
 
       - name: Terraform Apply
         if: inputs.action == 'apply'
-        run: terraform apply -auto-approve -no-color
+        run: terraform apply -input=false -auto-approve -no-color
 
       - name: Terraform Destroy
         if: inputs.action == 'destroy'
-        run: terraform destroy -auto-approve -no-color
+        run: terraform destroy -input=false -auto-approve -no-color
